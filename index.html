@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histoire de l’informatique : l’essentiel à retenir</title>
+<meta name="description" content="Mémo de la présentation « Histoire de l'informatique » : les dates, les noms et les notions à retenir. Formation Initiation à l'informatique, DB Formation.">
+<meta name="author" content="DB Formation — David Billaud">
+<meta name="theme-color" content="#14233A">
+<style>
+  :root {
+    --bleu: #1B6CA8; --bleu-f: #14507d; --orange: #E2711D; --orange-f: #a84c0c;
+    --nuit: #14233A; --clair: #F3F6F9; --vert: #17725c; --gris: #56616f; --bord: #C9D6E3; --texte: #1c2530;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--clair); color: var(--texte);
+    font-family: Arial, "Liberation Sans", Helvetica, "DejaVu Sans", sans-serif;
+    font-size: 17px; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--bleu-f); }
+
+  /* ---------- En-tête ---------- */
+  .hero { background: var(--nuit); color: #fff; padding: 30px 0 26px; }
+  .hero .kicker { color: #ffb37a; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; margin: 0; }
+  .hero h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.12; margin: 8px 0 6px; }
+  .hero .sub { font-size: clamp(18px, 3.6vw, 22px); margin: 0 0 14px; }
+  .hero .who { color: #b9c6d8; font-size: 15px; margin: 0; }
+  .hero .bar { width: 76px; height: 5px; background: var(--orange); border-radius: 3px; }
+  .btn {
+    display: inline-block; margin-top: 16px; padding: 10px 18px; border: 0; border-radius: 8px;
+    background: var(--orange); color: #fff; font: bold 16px Arial, "Liberation Sans", sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover, .btn:focus { background: #c95f12; }
+
+  /* ---------- Sommaire ---------- */
+  .toc { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--bord); }
+  .toc .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 9px; padding-bottom: 9px; scrollbar-width: thin; }
+  .toc a {
+    flex: none; padding: 6px 12px; border-radius: 999px; background: var(--clair); border: 1px solid var(--bord);
+    color: var(--nuit); text-decoration: none; font-size: 14.5px; font-weight: bold; white-space: nowrap;
+  }
+  .toc a:hover, .toc a:focus { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { background: #fff; border: 1px solid var(--bord); border-radius: 14px; padding: 20px 20px 22px; margin: 20px 0; scroll-margin-top: 62px; }
+  h2 { font-size: clamp(22px, 4.6vw, 28px); line-height: 1.2; margin: 0 0 12px; color: var(--nuit); display: flex; align-items: center; gap: 12px; }
+  h2 .num { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bleu); color: #fff; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+  h2 .num.o { background: var(--orange); }
+  h3 { font-size: 19px; margin: 22px 0 8px; color: var(--bleu-f); }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 18px; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  /* dates */
+  .dates { list-style: none; padding: 0; margin: 0 0 12px; }
+  .dates li { display: grid; grid-template-columns: 4.6em 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e6ecf2; margin: 0; }
+  .dates li:last-child { border-bottom: 0; }
+  .dates b:first-child { color: var(--orange-f); font-size: 19px; }
+  .dates.terms li { grid-template-columns: 8.4em 1fr; }
+  .dates.terms b:first-child { color: var(--bleu-f); font-size: 17px; }
+
+  /* cartes */
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0 0 12px; }
+  .card { border: 1px solid var(--bord); border-radius: 12px; padding: 13px 15px; background: #fff; border-top: 5px solid var(--bleu); }
+  .card.o { border-top-color: var(--orange); } .card.v { border-top-color: var(--vert); } .card.n { border-top-color: var(--nuit); }
+  .card h4 { margin: 0 0 5px; font-size: 17.5px; color: var(--nuit); }
+  .card p { margin: 0; font-size: 16px; }
+  .card .ex { color: var(--gris); font-size: 15px; margin-top: 6px; }
+  .big { display: block; font-size: 30px; font-weight: bold; color: var(--orange-f); line-height: 1.15; }
+
+  /* à retenir */
+  .keep { background: var(--nuit); color: #fff; border-radius: 12px; padding: 13px 16px; margin: 14px 0 0; }
+  .keep b { color: #ffb37a; }
+  .tip { background: #fdf0e3; border-left: 5px solid var(--orange); border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 12px 0; }
+
+  /* figures */
+  .fig { margin: 0 0 14px; }
+  .fig img { width: 100%; border-radius: 10px; object-fit: cover; background: #dfe6ee; }
+  .fig.land img { aspect-ratio: 3 / 2; }
+  .fig.port img { aspect-ratio: 4 / 5; object-position: 50% 18%; }
+  figcaption { font-size: 14.5px; color: var(--texte); margin-top: 5px; }
+  figcaption .cr { color: var(--gris); font-size: 12.5px; font-style: italic; }
+  .media { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+  .duo { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .media { grid-template-columns: 1fr 300px; }
+    .media.wide { grid-template-columns: 1fr 380px; }
+    .duo { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 719px) { .fig.port { max-width: 300px; margin-left: auto; margin-right: auto; } }
+  @media (min-width: 900px) { .toc .wrap { flex-wrap: wrap; overflow: visible; } section { scroll-margin-top: 104px; } }
+
+  /* chaîne et couches */
+  .chain { display: grid; gap: 26px; list-style: none; padding: 0; margin: 0 0 12px; }
+  .chain li { position: relative; background: var(--clair); border: 1px solid var(--bord); border-radius: 10px; padding: 9px 12px; margin: 0; font-size: 16px; }
+  .chain li b { display: block; color: var(--orange-f); }
+  .chain li + li::before { content: "↓"; position: absolute; left: 50%; top: -27px; transform: translateX(-50%); color: var(--bleu); font-weight: bold; font-size: 20px; line-height: 1.4; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 0 0 14px; text-align: center; font-weight: bold; color: #fff; }
+  .flow div { flex: 1; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; justify-content: center; }
+  .flow .arrow { flex: none; color: var(--gris); background: none; padding: 0 2px; font-size: 22px; }
+  .flow small { display: block; font-weight: normal; font-size: 13px; }
+  .stack { list-style: none; padding: 0; margin: 0 0 12px; }
+  .stack li { display: grid; grid-template-columns: 1fr; gap: 2px 14px; align-items: center; margin: 0 0 6px; }
+  .stack b { display: block; color: #fff; border-radius: 9px; padding: 9px 12px; text-align: center; }
+  @media (min-width: 620px) { .stack li { grid-template-columns: 230px 1fr; } }
+  code { font-family: Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 15.5px; background: var(--clair); border: 1px solid var(--bord); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .lang { list-style: none; padding: 0; margin: 0 0 12px; }
+  .lang li { display: grid; grid-template-columns: 1fr; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid #e6ecf2; margin: 0; align-items: center; }
+  .lang li:last-child { border-bottom: 0; }
+  @media (min-width: 620px) { .lang li { grid-template-columns: 1fr 230px; } }
+
+  /* réflexes */
+  .refl { list-style: none; counter-reset: r; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .refl li { counter-increment: r; position: relative; margin: 0; padding: 10px 12px 10px 58px; border: 1px solid var(--bord); border-radius: 12px; min-height: 60px; }
+  .refl li::before { content: counter(r); position: absolute; left: 11px; top: 11px; width: 36px; height: 36px; border-radius: 50%; background: var(--bleu); color: #fff; font-weight: bold; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+  .refl li:first-child::before, .refl li:last-child::before { background: var(--orange); }
+  .refl b { display: block; }
+  .cta { background: var(--nuit); color: #fff; border-radius: 12px; padding: 16px 18px; }
+  .cta p { margin: 0 0 4px; }
+  .cta .btn { margin-top: 10px; }
+  .cta .adr { color: #b9c6d8; font-size: 14.5px; word-break: break-all; }
+
+  /* lexique, pied */
+  dl { margin: 0; display: grid; gap: 0 18px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { dl { grid-template-columns: 1fr 1fr; } }
+  dl div { padding: 8px 0; border-bottom: 1px solid #e6ecf2; }
+  dt { font-weight: bold; color: var(--bleu-f); }
+  dd { margin: 0; font-size: 16px; }
+  .small { font-size: 14.5px; color: var(--gris); }
+  .small li { margin-bottom: 3px; }
+  footer { text-align: center; color: var(--gris); font-size: 14.5px; padding: 6px 0 34px; }
+  .top { display: inline-block; margin-top: 8px; }
+
+  /* ---------- Impression ---------- */
+  @media print {
+    @page { size: A4; margin: 13mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.4; }
+    .toc, .btn, .top { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .hero { padding: 12px 14px; border-radius: 8px; }
+    .hero h1 { font-size: 22pt; } .hero .sub { font-size: 12pt; margin-bottom: 6px; }
+    section { border: 0; border-radius: 0; padding: 0; margin: 16px 0; }
+    h2 { font-size: 15pt; break-after: avoid; border-bottom: 2px solid var(--bord); padding-bottom: 5px; }
+    .lead, h3 + p { break-after: avoid; } h2 .num { width: 26px; height: 26px; font-size: 12pt; }
+    h3 { font-size: 12pt; break-after: avoid; margin-top: 12px; }
+    .card, .fig, .keep, .tip, .dates li, .refl li, .stack li, .lang li, dl div, .cta, .chain li { break-inside: avoid; }
+    .card p, dd, .chain li { font-size: 10pt; } .big { font-size: 17pt; } .chain { gap: 18px; } .chain li + li::before { top: -21px; font-size: 13pt; }
+    .media, .media.wide { grid-template-columns: 1fr 62mm; } .duo { grid-template-columns: 1fr 1fr; }
+    .fig.port { max-width: none; }
+    .refl { grid-template-columns: 1fr 1fr; } dl { grid-template-columns: 1fr 1fr; }
+    .stack li { grid-template-columns: 52mm 1fr; } .lang li { grid-template-columns: 1fr 58mm; }
+    a { color: inherit; text-decoration: none; }
+    .cta .adr { color: #fff; font-size: 11pt; font-weight: bold; }
+    .small { font-size: 8.5pt; }
+  }
+</style>
+</head>
+<body id="haut">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Mémo de la formation « Initiation à l’informatique »</p>
+    <h1>Histoire de l’informatique</h1>
+    <p class="sub">L’essentiel à retenir, de la machine de Pascal à l’intelligence artificielle</p>
+    <div class="bar"></div>
+    <p class="who" style="margin-top:12px">DB Formation — David Billaud · édition 2026</p>
+    <button type="button" class="btn" onclick="window.print()">Imprimer ce mémo</button>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="wrap">
+    <a href="#idees">3 idées</a>
+    <a href="#dates">Dates</a>
+    <a href="#precurseurs">1 Précurseurs</a>
+    <a href="#premiers">2 Premiers ordinateurs</a>
+    <a href="#micro">3 Micro-informatique</a>
+    <a href="#materiel">4 Matériel</a>
+    <a href="#logiciel">5 Logiciel</a>
+    <a href="#reseaux">6 Réseaux</a>
+    <a href="#ia">7 IA et demain</a>
+    <a href="#securite">8 Sécurité</a>
+    <a href="#lexique">Lexique</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="idees">
+  <h2>Trois idées à emporter</h2>
+  <div class="grid">
+    <div class="card"><h4>1. Tout repose sur 0 et 1</h4><p>De l’algèbre de Boole (1854) aux milliards de transistors d’une puce, le principe est le même : seule l’échelle a changé.</p></div>
+    <div class="card v"><h4>2. Toujours le même schéma</h4><p><b>Entrée, traitement, sortie</b> : du supercalculateur à la montre connectée.</p></div>
+    <div class="card o"><h4>3. Matériel, logiciel, réseau… et vous</h4><p>La machine exécute. C’est l’utilisateur qui décide, vérifie et se protège.</p></div>
+  </div>
+</section>
+
+<section id="dates">
+  <h2>Les grandes dates</h2>
+  <p>Trois siècles séparent Pascal du premier ordinateur électronique ; quarante ans seulement séparent celui-ci du PC.</p>
+  <ul class="dates">
+    <li><b>1642</b><span>Blaise Pascal construit sa machine à calculer.</span></li>
+    <li><b>1834</b><span>Charles Babbage imagine un calculateur programmable.</span></li>
+    <li><b>1936</b><span>Alan Turing décrit sa machine théorique.</span></li>
+    <li><b>1945</b><span>L’ENIAC, géant électronique de 27 tonnes.</span></li>
+    <li><b>1971</b><span>Le premier microprocesseur.</span></li>
+    <li><b>1981</b><span>L’IBM PC arrive dans les bureaux.</span></li>
+    <li><b>1989</b><span>Tim Berners-Lee invente le Web.</span></li>
+    <li><b>2007</b><span>L’iPhone lance le smartphone tactile.</span></li>
+    <li><b>2022</b><span>ChatGPT : l’intelligence artificielle à la portée de tous.</span></li>
+  </ul>
+</section>
+
+<section id="precurseurs">
+  <h2><span class="num">1</span>Les précurseurs</h2>
+  <p class="lead">Bien avant l’électricité, des inventeurs et des mathématiciens posent les idées de base.</p>
+  <div class="media wide">
+    <div>
+      <h3>Les machines</h3>
+      <ul class="dates">
+        <li><b>1642</b><span><b>Blaise Pascal</b>, 19 ans, conçoit la <b>Pascaline</b> : elle additionne et soustrait, pour aider son père dans ses comptes.</span></li>
+        <li><b>1801</b><span><b>Joseph-Marie Jacquard</b> : un métier à tisser commandé par des <b>cartes perforées</b>. La machine suit un « programme ».</span></li>
+        <li><b>1834</b><span><b>Charles Babbage</b> imagine la machine analytique, un calculateur programmable. Elle ne sera jamais terminée.</span></li>
+        <li><b>1843</b><span><b>Ada Lovelace</b> écrit pour cette machine le premier programme publié.</span></li>
+      </ul>
+    </div>
+    <figure class="fig land"><img src="img/pascaline.jpg" alt="La Pascaline, machine à calculer en laiton avec ses roues à chiffres" width="900" height="600"><figcaption>La Pascaline, machine à calculer de Blaise Pascal (musée des Arts et Métiers, Paris). <span class="cr">Photo : Rama, CC BY-SA 3.0 fr.</span></figcaption></figure>
+  </div>
+  <div class="media">
+    <div>
+      <h3>Les penseurs</h3>
+      <ul class="dates">
+        <li><b>1854</b><span><b>George Boole</b> montre que toute logique peut s’écrire avec deux valeurs seulement : vrai ou faux, 1 ou 0.</span></li>
+        <li><b>1936</b><span><b>Alan Turing</b> décrit une machine théorique capable d’exécuter n’importe quel calcul, étape par étape. Pendant la guerre, il aide à percer le code Enigma.</span></li>
+        <li><b>1945</b><span><b>John von Neumann</b> décrit l’organisation des ordinateurs actuels : le programme est rangé dans la mémoire, comme les données.</span></li>
+      </ul>
+    </div>
+    <figure class="fig port"><img src="img/turing.jpg" alt="Portrait en noir et blanc d’Alan Turing" width="560" height="747"><figcaption>Alan Turing en 1951. <span class="cr">Photo : Elliott & Fry (1951), domaine public.</span></figcaption></figure>
+  </div>
+  <p class="keep"><b>À retenir :</b> un ordinateur ne manipule que deux états, 0 et 1. Chacun est un <b>bit</b> ; huit bits forment un <b>octet</b>.</p>
+</section>
+
+<section id="premiers">
+  <h2><span class="num">2</span>Les premiers ordinateurs</h2>
+  <p class="lead">Nés pendant la Seconde Guerre mondiale, ils occupent une salle entière.</p>
+  <div class="media wide">
+    <ul class="dates">
+      <li><b>1941</b><span><b>Z3</b> (Allemagne) : Konrad Zuse achève un calculateur programmable à relais.</span></li>
+      <li><b>1943</b><span><b>Colossus</b> (Royaume-Uni) : électronique et secret, il aide à déchiffrer les messages codés allemands.</span></li>
+      <li><b>1945</b><span><b>ENIAC</b> (États-Unis) : 27 tonnes, 17 468 tubes électroniques, 170 m² au sol.</span></li>
+      <li><b>1951</b><span><b>UNIVAC I</b> (États-Unis) : livré au Bureau du recensement. L’ordinateur sort des laboratoires.</span></li>
+    </ul>
+    <figure class="fig land"><img src="img/eniac.jpg" alt="L’ENIAC : des armoires électroniques couvrent les murs d’une salle, deux opérateurs devant" width="900" height="688"><figcaption>L’ENIAC : une salle entière pour un seul ordinateur. <span class="cr">Photo : U.S. Army, domaine public.</span></figcaption></figure>
+  </div>
+  <h3>La course à la miniaturisation</h3>
+  <p>Le même rôle d’<b>interrupteur</b> (le courant passe ou ne passe pas : 1 ou 0) est tenu par des composants de plus en plus petits.</p>
+  <div class="media wide">
+    <div>
+      <ol class="chain">
+        <li><b>Années 1940</b>Le tube électronique : gros, fragile, gourmand en électricité.</li>
+        <li><b>1947</b>Le transistor : bien plus petit et plus fiable.</li>
+        <li><b>1958</b>Le circuit intégré : plusieurs composants sur une seule « puce » (Jack Kilby).</li>
+        <li><b>1971</b>Le microprocesseur : tout le « cerveau » de l’ordinateur sur une puce.</li>
+      </ol>
+      <div class="grid">
+        <div class="card o"><span class="big">2 300</span><p>transistors dans l’Intel 4004, en 1971.</p></div>
+        <div class="card o"><span class="big">16 milliards</span><p>dans une puce d’ordinateur portable, en 2020.</p></div>
+      </div>
+    </div>
+    <figure class="fig land"><img src="img/i4004.jpg" alt="Le microprocesseur Intel 4004, petite puce à broches dorées" width="900" height="600"><figcaption>L’Intel 4004 (1971), premier microprocesseur. <span class="cr">Photo : Thomas Nguyen, CC BY-SA 4.0.</span></figcaption></figure>
+  </div>
+  <p class="keep"><b>Loi de Moore :</b> le nombre de transistors d’une puce double environ tous les deux ans.</p>
+</section>
+
+<section id="micro">
+  <h2><span class="num">3</span>La révolution micro-informatique</h2>
+  <p class="lead">Grâce au microprocesseur, l’ordinateur tient sur un bureau et son prix chute.</p>
+  <ul class="dates">
+    <li><b>1973</b><span><b>Micral N</b> : français, l’un des tout premiers micro-ordinateurs à microprocesseur.</span></li>
+    <li><b>1975</b><span><b>Altair 8800</b> : vendu en kit aux passionnés. Le premier produit de Microsoft est écrit pour lui.</span></li>
+    <li><b>1977</b><span><b>Apple II</b> : prêt à brancher, l’un des premiers ordinateurs personnels produits en grande série.</span></li>
+    <li><b>1981</b><span><b>IBM PC</b> : son architecture ouverte est copiée partout. C’est l’ancêtre de nos « PC ».</span></li>
+    <li><b>1984</b><span><b>Macintosh</b> : la souris, les fenêtres et les icônes arrivent chez le grand public.</span></li>
+  </ul>
+  <div class="duo">
+    <figure class="fig land"><img src="img/ibmpc.jpg" alt="Un IBM PC avec son écran, son unité centrale et son clavier" width="900" height="600"><figcaption>L’IBM PC (1981). <span class="cr">Photo : Rama & Musée Bolo, CC BY-SA 2.0 fr.</span></figcaption></figure>
+    <figure class="fig land"><img src="img/mac.jpg" alt="Un Macintosh de 1984 avec son clavier et sa souris" width="900" height="830"><figcaption>Le Macintosh (1984). <span class="cr">Photo : Sailko, CC BY 3.0.</span></figcaption></figure>
+  </div>
+  <p class="keep"><b>PC = Personal Computer</b>, « ordinateur personnel ». Avant : une machine pour toute une entreprise. Après : une machine par personne.</p>
+
+  <h3>Du plus gros au plus petit</h3>
+  <p>Tous sont des ordinateurs : ils reçoivent des données, les traitent et rendent un résultat. Seuls changent la taille, la puissance et l’usage.</p>
+  <div class="media wide">
+    <ol>
+      <li><b>Supercalculateur</b> : météo, climat, intelligence artificielle.</li>
+      <li><b>Ordinateur central</b> : banques, assurances.</li>
+      <li><b>Serveur</b> : sites web, courriel. Il rend service à d’autres ordinateurs.</li>
+      <li><b>Ordinateur de bureau</b> : au bureau, à la maison.</li>
+      <li><b>Portable</b> : partout avec soi.</li>
+      <li><b>Tablette</b> : lecture, écran tactile.</li>
+      <li><b>Smartphone</b> : dans la poche.</li>
+      <li><b>Montre connectée</b> : au poignet.</li>
+    </ol>
+    <figure class="fig land"><img src="img/jupiter.jpg" alt="Rangées d’armoires du supercalculateur JUPITER" width="900" height="600"><figcaption>JUPITER, en Allemagne : le supercalculateur le plus puissant d’Europe. <span class="cr">Photo : Forschungszentrum Jülich / Sascha Kreklau, CC BY 4.0.</span></figcaption></figure>
+  </div>
+  <p class="tip">Le plus puissant du monde (novembre 2026) effectue environ <b>2 milliards de milliards de calculs par seconde</b>.</p>
+</section>
+
+<section id="materiel">
+  <h2><span class="num">4</span>Le matériel</h2>
+  <p class="lead">Le matériel, c’est tout ce que l’on peut toucher. On retrouve les mêmes composants dans tous les ordinateurs, du serveur au smartphone.</p>
+  <h3>Dans le boîtier : les composants internes</h3>
+  <div class="media">
+    <ul class="dates terms">
+      <li><b>Carte mère</b><span>Elle relie tous les composants entre eux.</span></li>
+      <li><b>Processeur</b><span>Le « cerveau » : il exécute les calculs, des milliards par seconde.</span></li>
+      <li><b>Mémoire vive</b><span>La RAM, le « plan de travail » : rapide, mais elle se vide à l’extinction.</span></li>
+      <li><b>Disque dur</b><span>L’« armoire » : il garde les fichiers, même éteint.</span></li>
+      <li><b>SSD</b><span>Même rôle que le disque dur, sans pièce mobile : plus rapide.</span></li>
+      <li><b>Carte graphique</b><span>Elle fabrique les images envoyées à l’écran.</span></li>
+      <li><b>Alimentation</b><span>Elle adapte le courant de la prise à chaque composant.</span></li>
+    </ul>
+    <figure class="fig port"><img src="img/cartemere.jpg" alt="Une carte mère d’ordinateur vue de dessus" width="640" height="771"><figcaption>Une carte mère : tous les composants s’y branchent. <span class="cr">Photo : Jacek Halicki, CC BY-SA 4.0.</span></figcaption></figure>
+  </div>
+  <h3>Les périphériques : ce qui entre, ce qui sort</h3>
+  <p>Un périphérique est un appareil relié à l’unité centrale, par câble ou sans fil. La bonne question : <b>dans quel sens va l’information ?</b></p>
+  <div class="flow" aria-hidden="true">
+    <div style="background:var(--bleu)">ENTRÉE</div><div class="arrow">→</div>
+    <div style="background:var(--nuit)">UNITÉ CENTRALE<small>traitement et mémoire</small></div><div class="arrow">→</div>
+    <div style="background:var(--orange-f)">SORTIE</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>Entrée</h4><p>J’envoie une information à l’ordinateur.</p><p class="ex">Clavier, souris, micro, webcam, scanner.</p></div>
+    <div class="card o"><h4>Sortie</h4><p>L’ordinateur me répond.</p><p class="ex">Écran, imprimante, enceintes.</p></div>
+    <div class="card v"><h4>Entrée et sortie</h4><p>L’information circule dans les deux sens.</p><p class="ex">Clé USB, écran tactile, box Internet.</p></div>
+  </div>
+  <p class="tip">Une imprimante seule est une sortie. Une imprimante multifonction, qui scanne aussi, est une entrée <b>et</b> une sortie.</p>
+</section>
+
+<section id="logiciel">
+  <h2><span class="num">5</span>Le logiciel</h2>
+  <p class="lead">Le logiciel, ce sont les programmes : on ne peut pas les toucher, mais sans eux la machine ne fait rien.</p>
+  <h3>Les langages : parler à la machine</h3>
+  <p>Le processeur ne comprend que des 0 et des 1. Les langages de programmation se sont peu à peu rapprochés de la langue humaine.</p>
+  <ul class="lang">
+    <li><span><b>Langage machine</b> : des 0 et des 1.</span><code>10110000 01100001</code></li>
+    <li><span><b>Assembleur</b> : des abréviations. C’est le même ordre que la ligne du dessus.</span><code>MOV AL, 61h</code></li>
+    <li><span><b>COBOL</b> (1959) : des phrases en anglais.</span><code>ADD PRIX TO TOTAL.</code></li>
+    <li><span><b>Python</b> (1991) : proche du langage courant.</span><code>print("Bonjour")</code></li>
+  </ul>
+  <ul class="dates">
+    <li><b>1957</b><span><b>FORTRAN</b> : calcul scientifique.</span></li>
+    <li><b>1959</b><span><b>COBOL</b> : gestion, comptabilité.</span></li>
+    <li><b>1972</b><span><b>C</b> : systèmes d’exploitation.</span></li>
+    <li><b>1991</b><span><b>Python</b> : enseignement, données, intelligence artificielle.</span></li>
+  </ul>
+  <p class="keep"><b>À retenir :</b> un <b>programme</b> est une suite d’instructions. Un <b>compilateur</b> traduit le langage du programmeur en langage machine.</p>
+
+  <h3>Grace Hopper : programmer avec des mots</h3>
+  <div class="media">
+    <div>
+      <p>Mathématicienne et officier de marine, elle défend une idée simple : ce n’est pas à l’humain d’apprendre le langage de la machine, c’est à un programme de traduire.</p>
+      <ul class="dates">
+        <li><b>1944</b><span>Elle programme le Harvard Mark I, l’un des premiers grands calculateurs.</span></li>
+        <li><b>1951‑52</b><span>Elle écrit le A-0, souvent considéré comme le premier compilateur.</span></li>
+        <li><b>1955</b><span>Elle crée FLOW-MATIC : on y écrit les instructions avec des mots anglais.</span></li>
+        <li><b>1959</b><span>Le <b>COBOL</b> s’en inspire directement : la gestion se programme enfin en phrases.</span></li>
+      </ul>
+      <p class="tip"><b>Le premier « bug » :</b> le 9 septembre 1947, un papillon de nuit bloque un relais. L’équipe le colle dans le journal de bord. Le mot existait déjà : l’anecdote l’a rendu célèbre.</p>
+    </div>
+    <figure class="fig port"><img src="img/hopper.jpg" alt="Portrait de Grace Hopper en uniforme de la marine américaine" width="560" height="745"><figcaption>Grace Hopper (1906 – 1992). <span class="cr">Photo : James S. Davis (U.S. Navy), domaine public.</span></figcaption></figure>
+  </div>
+
+  <h3>Du BIOS aux applications : les couches logicielles</h3>
+  <p>À lire de bas en haut : c’est l’ordre de l’allumage.</p>
+  <ol class="stack">
+    <li><b style="background:var(--vert)">Utilisateur</b><span>Je clique, je tape, je parle : je ne vois que la couche du dessus.</span></li>
+    <li><b style="background:var(--orange-f)">Applications</b><span>Traitement de texte, navigateur, messagerie, jeux : chacune rend un service précis.</span></li>
+    <li><b style="background:var(--bleu)">Système d’exploitation</b><span>Le chef d’orchestre : il gère les fichiers, la mémoire, l’écran et les périphériques.</span></li>
+    <li><b style="background:var(--nuit)">BIOS / UEFI</b><span>Petit programme logé sur la carte mère : à l’allumage, il vérifie le matériel puis lance le système.</span></li>
+    <li><b style="background:var(--gris)">Matériel</b><span>Processeur, mémoire, disque, écran…</span></li>
+  </ol>
+
+  <h3>Cinq grandes familles de systèmes d’exploitation</h3>
+  <div class="grid">
+    <div class="card"><h4>Windows</h4><p>Microsoft, 1985. Sur la plupart des ordinateurs de bureau et portables.</p><p class="ex">≈ 3 ordinateurs sur 4</p></div>
+    <div class="card"><h4>macOS</h4><p>Apple, 1984 puis 2001. Sur les ordinateurs Mac uniquement.</p><p class="ex">≈ 16 % des ordinateurs</p></div>
+    <div class="card"><h4>GNU/Linux</h4><p>Logiciel libre, 1983 et 1991. Gratuit et modifiable : serveurs, box, supercalculateurs.</p><p class="ex">≈ 6 % des ordinateurs</p></div>
+    <div class="card v"><h4>Android</h4><p>Google, 2008. Smartphones et tablettes de nombreuses marques.</p><p class="ex">≈ 7 smartphones sur 10</p></div>
+    <div class="card v"><h4>iOS</h4><p>Apple, 2007. Sur l’iPhone (iPadOS sur l’iPad).</p><p class="ex">≈ 3 smartphones sur 10</p></div>
+  </div>
+  <p class="small">Parts d’usage : StatCounter, octobre 2026.</p>
+  <p class="keep"><b>Partout le même rôle :</b> démarrer les applications, ranger les fichiers, faire dialoguer le matériel.</p>
+</section>
+
+<section id="reseaux">
+  <h2><span class="num">6</span>Les réseaux</h2>
+  <p class="lead">Un réseau, ce sont des appareils reliés entre eux pour échanger des données.</p>
+  <div class="grid">
+    <div class="card"><h4>Réseau domestique</h4><p>La <b>box</b> relie ordinateur, téléphone, télévision, imprimante : par câble ou en Wi-Fi.</p></div>
+    <div class="card v"><h4>Réseau d’entreprise</h4><p>Des dizaines à des milliers de postes, des serveurs partagés, un administrateur.</p></div>
+    <div class="card o"><h4>Internet</h4><p>Le « réseau des réseaux » : des millions de réseaux reliés dans le monde entier, par la fibre et les câbles sous-marins.</p></div>
+  </div>
+  <h3>Internet et le Web : deux inventions distinctes</h3>
+  <div class="media wide">
+    <div>
+      <p><b>Internet</b>, c’est le réseau : les routes. <b>Le Web</b>, c’est un service qui circule dessus : les pages. Le courriel en est un autre.</p>
+      <ul class="dates">
+        <li><b>1969</b><span>ARPANET, premier réseau d’ordinateurs, aux États-Unis.</span></li>
+        <li><b>1983</b><span>TCP/IP, le langage commun : Internet est né.</span></li>
+        <li><b>1989</b><span>Tim Berners-Lee invente le Web au CERN, près de Genève.</span></li>
+        <li><b>1993</b><span>Le Web devient libre et gratuit pour tous.</span></li>
+      </ul>
+    </div>
+    <figure class="fig land"><img src="img/next.jpg" alt="L’ordinateur NeXT noir utilisé par Tim Berners-Lee au CERN" width="900" height="675"><figcaption>L’ordinateur de Tim Berners-Lee, premier serveur Web, au CERN. <span class="cr">Photo : Coolcaesar (Wikipédia anglais), CC BY-SA 3.0.</span></figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="card o"><span class="big">6,3 milliards</span><p>de personnes utilisent Internet en 2026.</p></div>
+    <div class="card o"><span class="big">76 %</span><p>de la population mondiale est en ligne.</p></div>
+  </div>
+  <p class="small">Source : Union internationale des télécommunications (UIT).</p>
+</section>
+
+<section id="ia">
+  <h2><span class="num">7</span>L’intelligence artificielle et les technologies à venir</h2>
+  <p class="lead">L’IA est une idée de 1950 ; la révolution, elle, est récente.</p>
+  <ul class="dates">
+    <li><b>1950</b><span>Alan Turing pose la question : « une machine peut-elle penser ? »</span></li>
+    <li><b>1956</b><span>Naissance de l’expression « intelligence artificielle ».</span></li>
+    <li><b>1997</b><span>L’ordinateur Deep Blue bat Garry Kasparov aux échecs.</span></li>
+    <li><b>2012</b><span>L’apprentissage profond reconnaît les images.</span></li>
+    <li><b>2016</b><span>AlphaGo bat Lee Sedol au jeu de go.</span></li>
+    <li><b>2022</b><span>ChatGPT : 100 millions de comptes en deux mois.</span></li>
+  </ul>
+  <div class="grid">
+    <div class="card"><h4>Comment apprend-elle ?</h4><p>À partir de millions d’exemples, au lieu de règles écrites une à une.</p></div>
+    <div class="card v"><h4>Ce qu’elle sait faire</h4><p>Traduire, résumer, rédiger, reconnaître une image ou une voix.</p></div>
+    <div class="card o"><h4>Ses limites</h4><p>Elle peut affirmer des choses fausses : <b>on vérifie toujours</b>.</p></div>
+  </div>
+  <h3>Et demain ?</h3>
+  <div class="duo">
+    <div>
+      <figure class="fig port"><img src="img/atlas.jpg" alt="Le robot humanoïde Atlas debout pendant un essai" width="640" height="960"><figcaption>Atlas, robot humanoïde de recherche (2013). <span class="cr">Photo : DARPA, domaine public.</span></figcaption></figure>
+      <p><b>La robotique.</b> Dès 1961, Unimate, premier robot industriel, travaille sur une chaîne automobile. Aujourd’hui, robots et IA se rejoignent : des machines apprennent à marcher, à saisir, à s’adapter.</p>
+    </div>
+    <div>
+      <figure class="fig port"><img src="img/quantique.jpg" alt="Un ordinateur quantique IBM exposé dans un cylindre de verre" width="640" height="958"><figcaption>Un ordinateur quantique IBM Quantum System One. <span class="cr">Photo : Brainandforce, CC BY 4.0.</span></figcaption></figure>
+      <p><b>L’ordinateur quantique.</b> Le bit vaut 0 ou 1 ; le <b>qubit</b> peut être les deux à la fois. Encore expérimental, il vise des calculs hors de portée des ordinateurs actuels.</p>
+    </div>
+  </div>
+  <p class="keep">Plus les machines sont puissantes et connectées, plus il faut savoir s’en protéger.</p>
+</section>
+
+<section id="securite">
+  <h2><span class="num o">8</span>La sécurité informatique</h2>
+  <p class="lead">Tout le monde est concerné : les escrocs envoient leurs messages à tout le monde.</p>
+  <div class="grid">
+    <div class="card o"><span class="big">504 000</span><p>demandes d’assistance en 2025 sur Cybermalveillance.gouv.fr : 20 % de plus en un an.</p></div>
+    <div class="card o"><span class="big">1 sur 3</span><p>vient de l’hameçonnage : menace n° 1 pour les particuliers.</p></div>
+  </div>
+  <h3>Les principales menaces</h3>
+  <ul>
+    <li><b>Hameçonnage</b> : un faux message (courriel, SMS, appel) imite une banque ou un livreur pour voler vos codes.</li>
+    <li><b>Piratage de compte</b> : quelqu’un entre dans votre messagerie ou votre réseau social à votre place.</li>
+    <li><b>Fuite de données</b> : un site où vous êtes inscrit se fait voler ses fichiers ; vos coordonnées circulent.</li>
+    <li><b>Faux conseiller, faux dépanneur</b> : un inconnu vous presse, au téléphone ou à l’écran, pour obtenir un paiement ou un accès.</li>
+    <li><b>Virus</b> : un programme malveillant arrive par une pièce jointe ou un téléchargement.</li>
+  </ul>
+  <h3>Les 8 réflexes d’or</h3>
+  <ol class="refl">
+    <li><b>Je prends mon temps</b>L’urgence est l’arme préférée des escrocs.</li>
+    <li><b>Je ne donne jamais mes codes</b>Ni la banque, ni la police, ni un technicien n’ont à les demander.</li>
+    <li><b>Un mot de passe différent</b>pour chaque compte important.</li>
+    <li><b>Je fais les mises à jour</b>dès qu’elles sont proposées.</li>
+    <li><b>Je ne clique pas sur les liens reçus</b>Je vais moi-même sur le site ou dans l’application.</li>
+    <li><b>Je sauvegarde ce qui compte</b>Photos, documents, contacts.</li>
+    <li><b>Je verrouille mes appareils</b>dès que je m’éloigne.</li>
+    <li><b>Dans le doute, je m’abstiens</b>et je demande conseil à un proche ou à mon formateur.</li>
+  </ol>
+  <p class="tip"><b>Se faire piéger n’est pas une honte :</b> les arnaques sont conçues par des professionnels. L’important est d’en parler vite.</p>
+  <div class="cta">
+    <p><b>Pour aller plus loin : la brochure « Le numérique en toute sécurité »</b></p>
+    <p>Mots de passe, smartphone, lieux publics, reconnaître une arnaque, qui contacter en cas de problème.</p>
+    <a class="btn" href="https://davidb-gift.github.io/securite-numerique/">Ouvrir la brochure</a>
+    <p class="adr">https://davidb-gift.github.io/securite-numerique/</p>
+  </div>
+</section>
+
+<section id="lexique">
+  <h2>Lexique : les mots à connaître</h2>
+  <dl>
+    <div><dt>Bit</dt><dd>La plus petite information : 0 ou 1.</dd></div>
+    <div><dt>Octet</dt><dd>Un groupe de huit bits.</dd></div>
+    <div><dt>Matériel</dt><dd>Tout ce que l’on peut toucher : boîtier, écran, clavier, composants.</dd></div>
+    <div><dt>Logiciel</dt><dd>Les programmes qui font fonctionner le matériel.</dd></div>
+    <div><dt>Processeur</dt><dd>Le composant qui exécute les calculs.</dd></div>
+    <div><dt>Mémoire vive (RAM)</dt><dd>Mémoire de travail, rapide, qui se vide à l’extinction.</dd></div>
+    <div><dt>Disque dur, SSD</dt><dd>Le stockage : il garde les fichiers, même éteint.</dd></div>
+    <div><dt>Périphérique</dt><dd>Appareil relié à l’ordinateur : d’entrée, de sortie ou les deux.</dd></div>
+    <div><dt>Programme</dt><dd>Une suite d’instructions données à la machine.</dd></div>
+    <div><dt>Compilateur</dt><dd>Programme qui traduit un langage de programmation en langage machine.</dd></div>
+    <div><dt>BIOS / UEFI</dt><dd>Petit programme de la carte mère, lancé à l’allumage.</dd></div>
+    <div><dt>Système d’exploitation</dt><dd>Logiciel principal qui gère la machine : Windows, macOS, GNU/Linux, Android, iOS.</dd></div>
+    <div><dt>Application</dt><dd>Logiciel qui rend un service précis : écrire, naviguer, communiquer.</dd></div>
+    <div><dt>Réseau</dt><dd>Des appareils reliés pour échanger des données.</dd></div>
+    <div><dt>Internet</dt><dd>Le réseau mondial qui relie tous les réseaux.</dd></div>
+    <div><dt>Web</dt><dd>L’ensemble des pages consultables par Internet.</dd></div>
+    <div><dt>Intelligence artificielle (IA)</dt><dd>Programmes qui apprennent à partir d’exemples.</dd></div>
+    <div><dt>Hameçonnage</dt><dd>Faux message destiné à voler des codes ou de l’argent.</dd></div>
+  </dl>
+</section>
+
+<section id="sources">
+  <h2>Sources et crédits photo</h2>
+  <p class="small">Dates, noms et chiffres vérifiés le 1er décembre 2026 : Wikipédia en français et en anglais ; TOP500 (supercalculateurs, novembre 2026) ; StatCounter (systèmes d’exploitation, octobre 2026) ; Union internationale des télécommunications (internautes, 2026) ; Cybermalveillance.gouv.fr (rapport d’activité 2025) ; brochure « Le numérique en toute sécurité », DB Formation.</p>
+  <p class="small">Photos : Wikimedia Commons.</p>
+  <ul class="small">
+<li><a href="https://commons.wikimedia.org/wiki/File:Pascaline-CnAM_823-1-IMG_1506-black.jpg" rel="noopener">Pascaline</a> : Rama, CC BY-SA 3.0 fr.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_%281951%29.jpg" rel="noopener">Alan Turing</a> : Elliott &amp; Fry (1951), domaine public.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Eniac.jpg" rel="noopener">ENIAC</a> : U.S. Army, domaine public.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Intel_C4004.jpg" rel="noopener">Intel 4004</a> : Thomas Nguyen, CC BY-SA 4.0.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271.jpg" rel="noopener">IBM PC</a> : Rama &amp; Musée Bolo, CC BY-SA 2.0 fr.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg" rel="noopener">Macintosh</a> : Sailko, CC BY 3.0.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:JUPITER_racks_with_logos_of_supporters_and_partners._Copyright-_Forschungszentrum_J%C3%BClich_-_Sascha_Kreklau.jpg" rel="noopener">Supercalculateur JUPITER</a> : Forschungszentrum Jülich / Sascha Kreklau, CC BY 4.0.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg" rel="noopener">Carte mère</a> : Jacek Halicki, CC BY-SA 4.0.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper%2C_USN_%28covered%29_head_and_shoulders_crop.jpg" rel="noopener">Grace Hopper</a> : James S. Davis (U.S. Navy), domaine public.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg" rel="noopener">Premier serveur Web</a> : Coolcaesar (Wikipédia anglais), CC BY-SA 3.0.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Atlas_during_testing.jpg" rel="noopener">Robot Atlas</a> : DARPA, domaine public.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One_on_display_at_O%27Hare_International_Airport.jpg" rel="noopener">Ordinateur quantique</a> : Brainandforce, CC BY 4.0.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DB Formation — David Billaud · Mémo de la formation « Initiation à l’informatique » · édition 2026<br>https://davidb-gift.github.io/histoire-informatique/</p>
+    <a class="top" href="#haut">Retour en haut de la page</a>
+  </div>
+</footer>
+
+</body>
+</html>
